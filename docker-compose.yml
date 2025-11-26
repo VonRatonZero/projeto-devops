@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  webapp:
+    build: .
+    container_name: projeto-devops-miguel
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    environment:
+      - NGINX_HOST=localhost
+      - NGINX_PORT=80
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Serviço adicional para testes (opcional)
+  test-runner:
+    build: .
+    container_name: test-runner-miguel
+    command: sh -c "curl -f http://webapp:80/ && echo '✅ Teste passou!' || echo '❌ Teste falhou!'"
+    depends_on:
+      - webapp

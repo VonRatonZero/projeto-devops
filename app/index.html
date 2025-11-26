@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema DevOps - Miguel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Projeto DevOps</h1>
+            <p>Sistema de CI/CD - Miguel</p>
+        </header>
+        
+        <main>
+            <div class="card">
+                <h2>Status do Sistema</h2>
+                <div id="status" class="status online">
+                    <span class="indicator"></span>
+                    Sistema Online
+                </div>
+                <p id="timestamp">Carregando...</p>
+            </div>
+            
+            <div class="card">
+                <h2>Informações do Container</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Hostname:</label>
+                        <span id="hostname">-</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Versão:</label>
+                        <span id="version">1.0.0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>Teste de Funcionalidade</h2>
+                <button onclick="testFunction()" class="btn">Executar Teste</button>
+                <div id="testResult" class="test-result"></div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Projeto Integrador DevOps - CI/CD Pipeline</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
